@@ -36,6 +36,11 @@ public class PupilRestController {
 
     @GetMapping("/pupils/{pupilIndex}")
     public Pupil getPupilByIndexOfArrayList(@PathVariable int pupilIndex) {
+        if(pupilIndex < 0 || pupilIndex >= pupils.size()) {
+            System.out.println("Pupil id = " + pupilIndex + "out of Array bounds.");
+            throw new PupilNotFoundException("Pupil id = " + pupilIndex + " out of Array bounds.");
+        }
+
         return pupils.get(pupilIndex);
     }
 }
